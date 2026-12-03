@@ -47,6 +47,22 @@ A retail data platform that predicts which products will run out of stock, expla
 
 `PySpark` `Spark Streaming` `SQL` `DuckDB` `Airflow` `AWS` `Terraform` `Streamlit` `Claude API`
 
+#### 🤖 [RoboFlow: Warehouse Robot Fleet Simulator](https://github.com/Inchara-Adigante/RoboFlow)
+*In progress (4 of 5 stages done).* Ten autonomous robots carry inventory across a 50 × 50 warehouse, planning their routes with A\* and avoiding racks, obstacles and each other, coordinated by a backend with a REST API, a Redis task queue and PostgreSQL.
+- Space-time A\* with a reservation table: **collision-free every tick**, deadlocks broken by a robot stepping aside, each task to the nearest free robot
+- REST API that took 100 concurrent task requests at **~405 requests/s with 0 errors**, every task stored and queued exactly once
+- Failure recovery for breakdowns, dead batteries and blocked aisles: in a live run, **200 of 200 tasks finished, 0 lost, 0 done twice**, and a failed robot's task was picked up again in a median 0.11 s
+
+`Python` `A* search` `FastAPI` `Redis` `PostgreSQL` `Docker` `pytest` `GitHub Actions`
+
+#### 🌉 [OoruBridge: Bengaluru-to-US Marketplace](https://github.com/Inchara-Adigante/OoruBridge)
+A marketplace that brings Bengaluru's neighbourhood shops to customers in San Jose and Denver, in English or Kannada, with one all-in price in dollars: items, air shipping, estimated import duty and fees.
+- Checkout that **can't oversell** and never creates two orders on a retry (idempotency keys, tested with concurrent checkouts and restocks)
+- Signed, once-only payment webhooks and tracking that a **database trigger** moves forward one step at a time, from the shop through US customs to the door
+- Seller tools with hashed API keys, multi-shop packing and **INR payouts**, plus insights on a simulated year of orders (sweets sell **3.4×** before Deepavali)
+
+`Python` `FastAPI` `PostgreSQL` `PL/pgSQL` `SQL` `HTML/CSS/JS` `pytest` `GitHub Actions`
+
 #### 🎟️ [Event Management Database](https://github.com/Inchara-Adigante/Event-management-DB)
 A PostgreSQL database for an event ticketing platform (venues, events and agendas, ticket tiers, orders, refunds, waitlists and door check-ins) that enforces its own business rules with constraints, triggers and transactional functions.
 - Checkout that **never oversells**: 40 concurrent buyers for 25 seats gives exactly 25 tickets, every run
